@@ -1,0 +1,136 @@
+---
+import { ArrowDown } from "@lucide/astro";
+import SocialIcon from "../common/SocialIcon.astro";
+
+import Button from "../common/Button.astro";
+import ShootingStars from "../common/ShootingStars.astro";
+
+import { profile } from "../../data/profile";
+import { social } from "../../data/social";
+
+---
+
+<section
+    id="home"
+    class="relative isolate flex min-h-screen
+           items-center justify-center overflow-hidden
+           bg-background pt-20"
+>
+    <ShootingStars />
+
+    <!-- Hero content -->
+    <div class="page-container relative z-10 text-center">
+
+        <!-- Name -->
+        <h1
+            class="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl"
+        >
+            {profile.firstName}{" "}
+            <span class="gradient-text">
+                {profile.lastName}
+            </span>
+        </h1>
+
+        <!-- Professional title -->
+        <div class="rotating-titles mx-auto mt-6 w-fit max-w-full">
+            <h2 class="text-xl font-medium md:text-2xl">
+                <span class="sr-only">{profile.heroTitles.join(", ")}</span>
+                <span class="title-stack" aria-hidden="true" data-typewriter>
+                    {profile.heroTitles.map((title, index) => (
+                        <span class:list={["typewriter-title gradient-text", index > 0 && "invisible"]} data-title={title}>{title}</span>
+                    ))}
+                </span>
+            </h2>
+        </div>
+
+        <!-- Description -->
+        <p
+            class="mx-auto mt-5 max-w-2xl
+                   text-base leading-[26px]
+                   text-muted"
+        >
+            {profile.description}
+        </p>
+
+        <!-- Action buttons -->
+        <div
+            class="mt-8 flex flex-wrap
+                   items-center justify-center gap-3"
+        >
+            <Button href="#projects" variant="primary">
+                View Projects
+            </Button>
+
+            {social.github && (
+                <Button href={social.github} external>
+                    <SocialIcon name="github" />
+
+                    GitHub
+                </Button>
+            )}
+
+            {social.linkedin && (
+                <Button href={social.linkedin} external>
+                    <SocialIcon name="linkedin" />
+                    LinkedIn
+                </Button>
+            )}
+
+        </div>
+
+    </div>
+
+    <!-- Scroll indicator -->
+    <a
+        href="#about"
+        aria-label="Scroll to about section"
+        class="absolute bottom-8 left-1/2
+               -translate-x-1/2 text-muted
+               transition-colors hover:text-primary
+               motion-safe:animate-bounce"
+    >
+        <ArrowDown size={24} />
+    </a>
+</section>
+
+<style>
+    .title-stack { display: grid; }
+    .typewriter-title { grid-area: 1 / 1; }
+</style>
+
+<script>
+    const stack = document.querySelector<HTMLElement>("[data-typewriter]");
+    if (stack) {
+        const titles = Array.from(stack.querySelectorAll<HTMLElement>("[data-title]"));
+        const labels = titles.map((title) => title.dataset.title ?? "");
+        // Invisible complete titles reserve the maximum width and height.
+        const output = document.createElement("span");
+        output.className = "gradient-text";
+        output.style.gridArea = "1 / 1";
+        stack.append(output);
+        titles.forEach((title) => title.classList.add("invisible"));
+
+        let titleIndex = 0;
+        let letterCount = 0;
+        let timer: ReturnType<typeof setTimeout>;
+        const typeLetter = () => {
+            const letters = Array.from(labels[titleIndex]);
+            output.textContent = letters.slice(0, ++letterCount).join("");
+            if (letterCount < letters.length) {
+                timer = setTimeout(typeLetter, 120);
+            } else {
+                timer = setTimeout(() => {
+                    titleIndex = (titleIndex + 1) % labels.length;
+                    letterCount = 0;
+                    output.textContent = "";
+                    typeLetter();
+                }, 1000);
+            }
+        };
+        typeLetter();
+        window.addEventListener("pagehide", () => clearTimeout(timer));
+        window.addEventListener("pageshow", (event) => {
+            if (event.persisted) typeLetter();
+        });
+    }
+</script>

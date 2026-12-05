@@ -1,0 +1,42 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import SocialIcon from "../common/SocialIcon.astro";
+import SectionHeading from "../common/SectionHeading.astro";
+import { social } from "../../data/social";
+
+const links = [
+  { label: "Email", detail: social.email, href: social.email ? `mailto:${social.email}` : "", external: false },
+  { label: "LinkedIn", detail: "Connect with me", href: social.linkedin, external: true },
+  { label: "GitHub", detail: "Explore my code", href: social.github, external: true },
+].filter((link) => link.href);
+---
+
+<section id="contact" aria-labelledby="contact-heading" class="py-20 md:py-28">
+  <div class="page-container">
+    <SectionHeading id="contact-heading" title="Let's connect" description="Have a project or opportunity in mind? Get in touch or explore my work." />
+    <ul class="grid gap-5 md:grid-cols-3">
+      {links.map((link) => (
+        <li class="min-w-0">
+          <a href={link.href} target={link.external ? "_blank" : undefined} rel={link.external ? "noopener noreferrer" : undefined} class="group flex h-full items-start gap-4 rounded-xl border border-border bg-surface p-6 transition-colors hover:border-muted">
+            <span class="mt-1 shrink-0 text-gradient-start" aria-hidden="true">
+              {link.label === "Email" ? (
+                <svg viewBox="0 0 24 24" width="20" height="20">
+                  <rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" />
+                  <path d="m3 6 9 7 9-7" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              ) : link.label === "GitHub" ? (
+                <SocialIcon name="github" />
+              ) : <SocialIcon name="linkedin" />}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-lg font-semibold">{link.label}</span>
+              <span class="mt-2 block wrap-anywhere text-sm leading-relaxed text-muted">{link.detail}</span>
+              {link.external && <span class="sr-only"> (opens in a new tab)</span>}
+            </span>
+            {link.external && <ArrowUpRight size={18} class="mt-1 shrink-0 text-muted group-hover:text-primary" aria-hidden="true" />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

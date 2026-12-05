@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/sections/Hero.astro";
+import About from "../components/sections/About.astro";
+import Expertise from "../components/sections/Expertise.astro";
+import Experience from "../components/sections/Experience.astro";
+import Skills from "../components/sections/Skills.astro";
+import Projects from "../components/sections/Projects.astro";
+import Contact from "../components/sections/Contact.astro";
+import { profile } from "../data/profile";
+---
+
+<BaseLayout
+    title={`${profile.firstName} ${profile.lastName} | Full Stack Software Engineer`}
+    description={profile.description}
+>
+    <Hero />
+    <About />
+    <Expertise />
+    <Experience />
+    <Skills />
+    <Projects />
+    <Contact />
+</BaseLayout>

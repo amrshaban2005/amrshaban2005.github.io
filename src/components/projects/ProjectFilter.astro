@@ -1,0 +1,18 @@
+---
+import { projectCategories } from "../../data/project-categories";
+---
+
+<!-- Reveal only once filtering is available; without JS all projects remain visible. -->
+<div data-project-filters hidden class="mb-8">
+  <div role="group" aria-label="Filter projects by category" class="flex flex-wrap gap-2">
+    {["All", ...projectCategories].map((category) => (
+      <button type="button" data-project-filter={category} aria-pressed={category === "All"} aria-controls="project-grid" class="cursor-pointer rounded-lg border border-border bg-surface px-4 py-2 text-sm font-medium text-primary hover:border-muted aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-white">
+        {category}
+      </button>
+    ))}
+  </div>
+</div>
+
+<script>
+  import "../../scripts/project-filter";
+</script>

@@ -1,0 +1,25 @@
+---
+import { Server, PanelsTopLeft, Blocks, Workflow } from "@lucide/astro";
+import SectionHeading from "../common/SectionHeading.astro";
+import { expertise } from "../../data/expertise";
+
+const icons = { backend: Server, frontend: PanelsTopLeft, blockchain: Blocks, analysis: Workflow };
+---
+
+<section id="expertise" aria-labelledby="expertise-heading" class="py-20 md:py-28">
+  <div class="page-container">
+    <SectionHeading id="expertise-heading" title="Areas of expertise" description="From understanding the problem to building the solution." />
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {expertise.map((area) => {
+        const Icon = icons[area.icon];
+        return (
+          <article class="rounded-xl border border-border bg-surface p-6">
+            <Icon size={26} class="mb-6 text-gradient-start" aria-hidden="true" />
+            <h3 class="text-lg font-semibold">{area.title}</h3>
+            <p class="mt-3 text-base leading-[26px] text-muted">{area.description}</p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

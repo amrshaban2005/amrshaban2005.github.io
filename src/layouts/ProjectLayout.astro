@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { ArrowLeft } from "@lucide/astro";
+import BaseLayout from "./BaseLayout.astro";
+import TechTag from "../components/common/TechTag.astro";
+import Button from "../components/common/Button.astro";
+import SocialIcon from "../components/common/SocialIcon.astro";
+
+interface Props { project: CollectionEntry<"projects"> }
+const { project } = Astro.props;
+const { data } = project;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<BaseLayout title={`${data.title} | Amr Ahmed`} description={data.description}>
+  <article class="page-container pb-20 pt-28 md:pb-28 md:pt-36">
+    <div class="mx-auto max-w-4xl">
+      <a href={`${base}/#projects`} class="inline-flex items-center gap-2 text-sm text-muted hover:text-primary">
+        <ArrowLeft size={18} aria-hidden="true" /> Back to projects
+      </a>
+      <header class="mt-10">
+        <h1 class="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">{data.title}</h1>
+        <ul aria-label="Project categories" class="mt-4 flex flex-wrap gap-3 text-sm font-medium text-gradient-start">
+          {data.categories.map((category) => <li>{category}</li>)}
+        </ul>
+        {(data.repositories.length > 0 || data.demoUrl) && (
+          <div class="mt-6 flex flex-wrap gap-3">
+            {data.repositories.map((repository) => (
+              <a href={repository.url} target="_blank" rel="noopener noreferrer" aria-label={`${repository.label} on GitHub (opens in a new tab)`} title={`${repository.label} on GitHub`} class="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-lg border border-border bg-surface px-2 py-2 hover:border-muted">
+                <SocialIcon name="github" />
+                {data.repositories.length > 1 && <span class="text-xs text-muted">{repository.label.replace(" source", "")}</span>}
+              </a>
+            ))}
+            {data.demoUrl && <Button href={data.demoUrl} external size="small">Live demo<span class="sr-only"> (opens in a new tab)</span></Button>}
+          </div>
+        )}
+        <p class="mt-5 max-w-3xl text-base leading-[26px] text-muted">{data.description}</p>
+      </header>
+      <section aria-labelledby="stack-heading" class="mt-10 rounded-xl border border-border bg-surface p-6">
+        <h2 id="stack-heading" class="text-lg font-semibold"><span class="gradient-text">Technology stack</span></h2>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {data.technologies.map((technology) => <li class="min-w-0 wrap-anywhere"><TechTag label={technology} /></li>)}
+        </ul>
+      </section>
+      <div class="case-study mt-12"><slot /></div>
+      {data.diagram && (
+        <section aria-labelledby="diagram-heading" class="mt-12">
+          <h2 id="diagram-heading" class="text-2xl font-semibold tracking-tight"><span class="gradient-text">Architecture diagram</span></h2>
+          <figure class="mt-5">
+            <img src={data.diagram.image.src} alt={data.diagram.alt} width={data.diagram.image.width} height={data.diagram.image.height} loading="lazy" class="w-full rounded-xl border border-border" />
+            <figcaption class="mt-3 text-sm leading-relaxed text-muted">{data.diagram.caption}</figcaption>
+          </figure>
+        </section>
+      )}
+      {data.screenshots && data.screenshots.length > 0 && (
+        <section aria-labelledby="screenshots-heading" class="mt-12">
+          <h2 id="screenshots-heading" class="text-2xl font-semibold tracking-tight"><span class="gradient-text">{project.id === "broadcast-server" ? "Terminal demonstration" : "Screenshots"}</span></h2>
+          <div class="mt-6 space-y-8">
+            {data.screenshots.map((screenshot) => (
+              <figure>
+                <img src={screenshot.image.src} alt={screenshot.alt} width={screenshot.image.width} height={screenshot.image.height} loading="lazy" class="w-full rounded-xl border border-border" />
+                <figcaption class="mt-3 text-sm leading-relaxed text-muted">{screenshot.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      <a href={`${base}/#projects`} class="mt-14 inline-flex items-center gap-2 text-sm font-medium text-gradient-start"><ArrowLeft size={18} aria-hidden="true" /> Back to projects</a>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .case-study { font-family: var(--font-body); font-size: 1rem; line-height: 1.625; overflow-wrap: anywhere; }
+  .case-study :global(h2) { margin-top: 2.5rem; margin-bottom: 1rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; line-height: 1.3; }
+  .case-study :global(h2:first-child) { margin-top: 0; }
+  .case-study :global(h2) {
+    width: fit-content;
+    background-image: linear-gradient(to right, var(--gradient-start), var(--gradient-middle), var(--gradient-end));
+    background-clip: text;
+    color: transparent;
+  }
+  .case-study :global(p), .case-study :global(ul), .case-study :global(ol) { margin-top: 1rem; color: var(--muted); }
+  .case-study :global(ul), .case-study :global(ol) { padding-left: 1.5rem; }
+  .case-study :global(ul) { list-style: disc; }
+  .case-study :global(ol) { list-style: decimal; }
+  .case-study :global(li + li) { margin-top: 0.5rem; }
+  .case-study :global(strong) { color: var(--primary); font-weight: 600; }
+  .case-study :global(a) { color: var(--gradient-start); text-decoration: underline; text-underline-offset: 3px; }
+</style>

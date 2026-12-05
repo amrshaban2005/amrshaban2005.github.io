@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+ <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#172554"/><stop offset="1" stop-color="#312e81"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0v32" fill="none" stroke="#a5b4fc" stroke-opacity=".08"/></pattern><linearGradient id="ink"><stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#c084fc"/></linearGradient></defs>
+ <rect width="640" height="360" fill="url(#bg)"/><rect width="640" height="360" fill="url(#grid)"/>
+ <circle cx="320" cy="160" r="102" fill="#0f172a" fill-opacity=".3" stroke="#a5b4fc" stroke-opacity=".18"/>
+ <g fill="none" stroke="url(#ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="295" y="105" width="50" height="32" rx="6"/><rect x="245" y="188" width="50" height="32" rx="6"/><rect x="345" y="188" width="50" height="32" rx="6"/><path d="M320 137v27m-50 24v-24h100v24"/></g>
+ <text x="320" y="305" text-anchor="middle" fill="#e0e7ff" font-family="system-ui,sans-serif" font-size="17" letter-spacing="1">Requirements → Cases → Approvals</text>
+ </svg>

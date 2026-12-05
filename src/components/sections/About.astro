@@ -1,0 +1,68 @@
+---
+import SectionHeading from "../common/SectionHeading.astro";
+import Button from "../common/Button.astro";
+import { Download, UserRound } from "@lucide/astro";
+import { profile } from "../../data/profile";
+import { social } from "../../data/social";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<section id="about" aria-labelledby="about-heading" class="py-20 md:py-28">
+  <div class="page-container">
+    <div class="grid items-start gap-8 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+      <div class="order-2">
+        <SectionHeading id="about-heading" title="About me" gradient />
+        <p class="about-description mt-4 text-justify text-lg leading-[30px] text-muted [word-spacing:0.08em]">{profile.about}</p>
+        <div class="mt-6 flex w-full items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-primary">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="shrink-0 text-gradient-start" aria-hidden="true">
+            <circle cx="12" cy="7" r="4" />
+            <path d="M4 21v-2a8 8 0 0 1 16 0v2H4Z" />
+          </svg>
+          <span>{profile.firstName} {profile.lastName}</span>
+        </div>
+        <div class="mt-3">
+          {social.email ? (
+            <a href={`mailto:${social.email}`} class="flex w-full items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-primary transition-colors hover:border-muted">
+              <svg viewBox="0 0 24 24" width="20" height="20" class="shrink-0 text-gradient-start" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" fill="currentColor" />
+                <path d="m3 6 9 7 9-7" fill="none" stroke="var(--surface)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="wrap-anywhere">{social.email}</span>
+            </a>
+          ) : (
+            <p class="text-sm text-muted">Email address to be added.</p>
+          )}
+        </div>
+        <div class="mt-6">
+          {profile.resume ? (
+            <Button href={profile.resume} variant="primary" size="small" external>
+              <Download size={16} aria-hidden="true" />
+              RESUME
+            </Button>
+          ) : (
+            <>
+              <button type="button" disabled class="inline-flex items-center gap-2 rounded-lg bg-surface px-5 py-3 text-sm font-medium text-muted" aria-describedby="resume-pending">
+                <Download size={16} aria-hidden="true" />
+                RESUME
+              </button>
+              <p id="resume-pending" class="mt-2 text-sm text-muted">Résumé file to be added.</p>
+            </>
+          )}
+        </div>
+      </div>
+      <div class="order-1 mx-auto w-full max-w-64 rounded-2xl border border-border bg-surface p-2 shadow-lg shadow-black/10 md:w-64 md:max-w-none">
+        <div class="aspect-square overflow-hidden rounded-xl">
+        {profile.photo ? (
+          <img src={`${base}/${profile.photo}`} alt={`${profile.firstName} ${profile.lastName}`} width="800" height="800" loading="lazy" class="h-full w-full object-cover" />
+        ) : (
+          <div class="flex h-full flex-col items-center justify-center gap-4 p-6 text-muted">
+            <UserRound size={64} stroke-width={1} aria-hidden="true" />
+            <p class="text-sm">Profile photo to be added.</p>
+          </div>
+        )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

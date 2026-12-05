@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Local project documentation
+/docs/
+
+# Résumé is hosted on Google Drive
+/public/documents/cv.pdf
+
+# Build output
+dist/
+
+# Astro generated files
+.astro/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+
+# Temporary files
+*.tmp
+*.cache

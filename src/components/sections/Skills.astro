@@ -1,0 +1,27 @@
+---
+import SectionHeading from "../common/SectionHeading.astro";
+import TechTag from "../common/TechTag.astro";
+import { skills } from "../../data/skills";
+---
+
+<section id="skills" aria-labelledby="skills-heading" class="py-20 md:py-28">
+  <div class="page-container">
+    <SectionHeading id="skills-heading" title="Technical skills" description="Technologies and tools, organized by area." />
+    <div class="grid gap-5 md:grid-cols-2">
+      {skills.map((category) => (
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-6 sm:p-8">
+          <h3 class="text-lg font-semibold">{category.title}</h3>
+          {category.technologies.length > 0 ? (
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {category.technologies.map((technology) => (
+                <li class="min-w-0 wrap-anywhere"><TechTag label={technology} /></li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-4 text-sm leading-relaxed text-muted">Technology list to be added.</p>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

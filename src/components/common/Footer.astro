@@ -1,0 +1,16 @@
+---
+import { ArrowUp } from "@lucide/astro";
+import { profile } from "../../data/profile";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="bg-surface/40 py-8">
+  <div class="page-container flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+    <p class="text-sm text-muted">&copy; {year} {profile.firstName} {profile.lastName}. All rights reserved.</p>
+    <a href={`${base}/#home`} class="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm text-muted hover:text-primary">
+      Back to top <ArrowUp size={16} aria-hidden="true" />
+    </a>
+  </div>
+</footer>

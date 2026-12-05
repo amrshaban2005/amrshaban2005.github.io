@@ -1,0 +1,82 @@
+---
+const stars = Array.from({ length: 18 }, (_, i) => ({
+    left: (i * 37) % 100,
+    top: (i * 23) % 100,
+    delay: (i * 1.7) % 12,
+    duration: 5 + (i % 5),
+}));
+---
+
+<div
+    class="stars-container"
+    aria-hidden="true"
+>
+    {
+        stars.map((star) => (
+            <span
+                class="star"
+                style={{
+                    left: `${star.left}%`,
+                    top: `${star.top}%`,
+                    "--delay": `${star.delay}s`,
+                    "--duration": `${star.duration}s`,
+                }}
+            />
+        ))
+    }
+</div>
+
+<style>
+    .stars-container {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    .star {
+        position: absolute;
+        width: 100px;
+        height: 1px;
+
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(148, 163, 184, 0.8)
+        );
+
+        opacity: 0;
+
+        animation: shooting
+            var(--duration)
+            var(--delay)
+            linear infinite;
+    }
+
+    @keyframes shooting {
+        0% {
+            transform: rotate(45deg) translateX(0);
+            opacity: 0;
+        }
+
+        10% {
+            opacity: 0.6;
+        }
+
+        40% {
+            transform: rotate(45deg) translateX(350px);
+            opacity: 0;
+        }
+
+        100% {
+            transform: rotate(45deg) translateX(350px);
+            opacity: 0;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .star {
+            animation: none;
+        }
+    }
+</style>

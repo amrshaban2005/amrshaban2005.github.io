@@ -1,0 +1,18 @@
+---
+import { siGithub } from "simple-icons";
+
+interface Props {
+  name: "github" | "linkedin";
+}
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="shrink-0 text-gradient-start" aria-hidden="true">
+  {name === "github" ? <path d={siGithub.path} /> : (
+    <>
+      <rect x="1" y="1" width="22" height="22" rx="2" />
+      <circle cx="6.5" cy="6.5" r="1.5" fill="var(--surface)" />
+      <path fill="var(--surface)" d="M5 9h3v10H5zm5 0h3v1.4c.7-1 1.7-1.7 3.2-1.7 2.7 0 3.8 1.7 3.8 4.5V19h-3v-5.1c0-1.5-.4-2.4-1.8-2.4S13 12.5 13 14v5h-3z" />
+    </>
+  )}
+</svg>

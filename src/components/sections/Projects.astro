@@ -1,0 +1,26 @@
+---
+import { getCollection } from "astro:content";
+import SectionHeading from "../common/SectionHeading.astro";
+import ProjectCard from "../projects/ProjectCard.astro";
+import ProjectFilter from "../projects/ProjectFilter.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) =>
+  Number(b.data.kind === "Professional contribution") - Number(a.data.kind === "Professional contribution") ||
+  a.data.order - b.data.order || a.id.localeCompare(b.id)
+);
+---
+
+<section id="projects" aria-labelledby="projects-heading" class="py-20 md:py-28">
+  <div class="page-container">
+    <SectionHeading id="projects-heading" title="Selected projects" description="Personal builds and professional contributions across software engineering and system analysis." />
+    <ProjectFilter />
+    <p data-project-count role="status" aria-live="polite" aria-atomic="true" class="sr-only">{projects.length} projects</p>
+    <div id="project-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <div data-project-empty hidden class="rounded-xl border border-border bg-surface p-10 text-center">
+      <h3 class="text-lg font-semibold">No projects in this category yet</h3>
+      <p class="mt-2 text-sm text-muted">Choose another category or select All to see the full collection.</p>
+    </div>
+  </div>
+</section>

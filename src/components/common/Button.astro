@@ -1,0 +1,40 @@
+---
+interface Props {
+    href: string;
+    variant?: "primary" | "secondary";
+    external?: boolean;
+    download?: boolean;
+    size?: "default" | "small";
+}
+
+const {
+    href,
+    variant = "secondary",
+    external = false,
+    download = false,
+    size = "default",
+} = Astro.props;
+
+const variants = {
+    primary:
+        "bg-accent text-white hover:bg-accent/80",
+    secondary:
+        "bg-surface border border-border text-primary hover:border-muted",
+};
+---
+
+<a
+    href={href}
+    target={external ? "_blank" : undefined}
+    rel={external ? "noopener noreferrer" : undefined}
+    download={download}
+    class:list={[
+        "inline-flex items-center justify-center gap-2",
+        "rounded-lg text-sm font-medium",
+        size === "small" ? "px-3 py-2" : "px-5 py-3",
+        "transition-colors duration-200",
+        variants[variant],
+    ]}
+>
+    <slot />
+</a>

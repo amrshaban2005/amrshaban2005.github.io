@@ -1,0 +1,45 @@
+---
+import { Sun, Moon } from "@lucide/astro";
+---
+
+<button
+    type="button"
+    data-theme-toggle
+    aria-label="Light theme"
+    aria-pressed="false"
+    title="Toggle light/dark theme"
+    class="hidden size-11 cursor-pointer items-center justify-center rounded-lg border border-border bg-surface text-primary hover:border-muted"
+>
+    <Sun size={20} class="sun-icon" aria-hidden="true" />
+    <Moon size={20} class="moon-icon" aria-hidden="true" />
+</button>
+
+<style>
+    .moon-icon { display: none; }
+    :global([data-theme="light"]) .sun-icon { display: none; }
+    :global([data-theme="light"]) .moon-icon { display: block; }
+</style>
+
+<script>
+    const toggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+    if (toggle) {
+        const updateState = () => {
+            toggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "light"));
+        };
+
+        updateState();
+        toggle.classList.replace("hidden", "inline-flex");
+
+        toggle.addEventListener("click", () => {
+            const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+            document.documentElement.dataset.theme = theme;
+            updateState();
+            try {
+                localStorage.setItem("theme", theme);
+            } catch {
+                // Switching still works when browser storage is unavailable.
+            }
+        });
+    }
+</script>

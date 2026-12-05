@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import SocialIcon from "../common/SocialIcon.astro";
+
+interface Props { project: CollectionEntry<"projects"> }
+const { project } = Astro.props;
+const { data } = project;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const detailUrl = `${base}/projects/${project.id}/`;
+---
+
+<article data-project-card data-categories={JSON.stringify(data.categories)} class="flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-surface">
+  <!-- Illustrative cover, not a product screenshot. -->
+  <img src={data.cover.src} alt="" width={data.cover.width} height={data.cover.height} loading="lazy" class="aspect-video w-full object-cover" />
+  <div class="flex flex-1 flex-col p-6">
+
+    <div class="mt-3 flex items-start justify-between gap-3">
+      <h3 class="min-w-0 text-xl font-semibold tracking-tight"><a href={detailUrl} class="hover:text-gradient-start">{data.title}</a></h3>
+      {data.repositories.length > 0 && (
+        <div class="flex shrink-0 gap-1">
+          {data.repositories.map((repository) => (
+            <a href={repository.url} target="_blank" rel="noopener noreferrer" aria-label={`${repository.label} for ${data.title} on GitHub (opens in a new tab)`} title={`${repository.label} on GitHub`} class="inline-flex min-h-9 min-w-9 flex-col items-center justify-center gap-1 rounded-lg px-1 text-muted transition-colors hover:bg-background hover:text-primary">
+              <SocialIcon name="github" />
+              {data.repositories.length > 1 && <span class="text-[10px] leading-none">{repository.label.replace(" source", "")}</span>}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <p class="mt-4 text-base leading-[26px] text-muted">{data.description}</p>
+    {data.demoUrl && (
+      <div class="flex flex-wrap gap-5 pt-6 text-sm font-medium">
+        {data.demoUrl && <a href={data.demoUrl} target="_blank" rel="noopener noreferrer" class="text-gradient-start underline underline-offset-4">Live demo<span class="sr-only"> for {data.title} (opens in a new tab)</span></a>}
+      </div>
+    )}
+  </div>
+</article>

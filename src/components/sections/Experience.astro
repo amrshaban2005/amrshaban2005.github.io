@@ -1,0 +1,44 @@
+---
+import SectionHeading from "../common/SectionHeading.astro";
+import { experience } from "../../data/experience";
+---
+
+{experience.length > 0 && (
+  <section id="experience" aria-labelledby="experience-heading" class="py-20 md:py-28">
+    <div class="page-container">
+      <SectionHeading id="experience-heading" title="Professional experience" description="The roles, teams and systems behind my work." />
+      <div data-experience class="grid items-start gap-6 md:data-[ready=true]:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] md:gap-10">
+        <div data-experience-controls hidden class="min-w-0">
+          <label for="experience-select" class="mb-2 block text-sm text-muted md:hidden">Choose a role</label>
+          <select id="experience-select" data-experience-select class="w-full min-w-0 rounded-lg border border-border bg-surface p-3 text-sm text-primary md:hidden">
+            {experience.map((entry) => <option value={entry.id}>{entry.company} — {entry.role}</option>)}
+          </select>
+          <div role="tablist" aria-label="Professional roles" aria-orientation="vertical" class="hidden max-h-[32rem] flex-col gap-2 overflow-y-auto py-1 pr-2 md:flex">
+            {experience.map((entry, index) => (
+              <button id={`experience-tab-${entry.id}`} type="button" role="tab" aria-controls={`experience-panel-${entry.id}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1} data-experience-tab={entry.id} class="cursor-pointer rounded-r-lg border-l-2 border-border px-5 py-4 text-left text-muted transition-colors hover:bg-surface hover:text-primary aria-selected:border-gradient-start aria-selected:bg-surface aria-selected:text-primary">
+                <span class="block font-semibold">{entry.company}</span>
+                <span class="mt-1 block text-xs leading-relaxed">{entry.period}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div data-experience-panels class="min-w-0 space-y-6">
+          {experience.map((entry) => (
+            <article id={`experience-panel-${entry.id}`} data-experience-panel={entry.id} aria-labelledby={`experience-role-${entry.id}`} class="min-w-0 rounded-xl border border-border bg-surface p-6 sm:p-8">
+              <h3 id={`experience-role-${entry.id}`} class="text-xl font-semibold tracking-tight sm:text-2xl">{entry.role}</h3>
+              <p class="mt-2 font-medium text-gradient-start">{entry.company}</p>
+              <p class="mt-3 text-sm text-muted">{entry.period}{entry.location && ` · ${entry.location}`}{entry.employmentType && ` · ${entry.employmentType}`}</p>
+              {entry.highlights.length > 0 && <ul class="mt-6 list-disc space-y-3 pl-5 font-body text-base leading-[26px] text-muted marker:text-gradient-start">
+                {entry.highlights.map((highlight) => <li>{highlight}</li>)}
+              </ul>}
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  import "../../scripts/experience";
+</script>

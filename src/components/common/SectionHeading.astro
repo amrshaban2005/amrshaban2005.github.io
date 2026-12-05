@@ -1,0 +1,16 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  gradient?: boolean;
+}
+
+const { id, title, description, gradient = true } = Astro.props;
+---
+
+<div class="mb-10 max-w-2xl">
+  <div class="mb-4 h-1 w-10 rounded-full bg-linear-to-r from-gradient-start to-gradient-end" aria-hidden="true"></div>
+  <h2 id={id} class="text-3xl font-bold tracking-tight sm:text-4xl"><span class:list={{ "gradient-text": gradient }}>{title}</span></h2>
+  {description && <p class="mt-4 leading-relaxed text-muted">{description}</p>}
+</div>
