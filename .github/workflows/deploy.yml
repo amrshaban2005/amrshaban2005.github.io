@@ -29,6 +29,9 @@ jobs:
       - name: Check Astro and TypeScript
         run: npm run check
 
+      - name: Test contribution filtering and fetching
+        run: npm test
+
       - name: Build site
         run: npm run build
 

@@ -6,6 +6,7 @@
     "node": ">=22.23.4"
   },
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "check": "astro check",
     "dev": "astro dev",
     "build": "astro build",

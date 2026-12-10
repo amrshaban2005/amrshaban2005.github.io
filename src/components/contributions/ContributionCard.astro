@@ -1,0 +1,24 @@
+---
+import { ArrowUpRight, GitPullRequest } from "@lucide/astro";
+import type { ContributionProject } from "../../lib/contributions";
+
+interface Props { project?: ContributionProject }
+const { project } = Astro.props;
+---
+
+<article class="contribution-card flex h-[19rem] min-w-0 flex-col rounded-xl border border-border bg-surface p-6">
+  <div class="flex h-14 shrink-0 items-center gap-3">
+    <span class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-background text-gradient-start"><GitPullRequest size={18} aria-hidden="true" /></span>
+  <h3 class="min-w-0 text-xl font-semibold tracking-tight">
+    <a data-repo-link href={project?.url} target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-1 hover:text-gradient-start">
+      <span data-name class="line-clamp-2 min-w-0 wrap-anywhere">{project?.name}</span><ArrowUpRight size={16} class="shrink-0" aria-hidden="true" /><span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </h3>
+  </div>
+  <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+    <span data-count>{project && `${project.contributions.length} merged ${project.contributions.length === 1 ? "PR" : "PRs"}`}</span>
+    <time data-date datetime={project?.contributions[0].mergedAt}>{project && new Date(project.contributions[0].mergedAt).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}</time>
+  </div>
+  <p data-description hidden={!project?.description} class="mt-4 line-clamp-3 wrap-anywhere text-sm leading-relaxed text-muted">{project?.description}</p>
+  <button data-view-contributions type="button" disabled aria-label={project && `View contributions to ${project.name}`} class="mt-auto inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-background disabled:cursor-default disabled:opacity-50">View contributions <ArrowUpRight size={16} aria-hidden="true" /></button>
+</article>

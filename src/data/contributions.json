@@ -1,0 +1,59 @@
+{
+  "items": [
+    {
+      "number": 232,
+      "title": "fix(cors): allow OAuth discovery from browser clients",
+      "repository_url": "https://api.github.com/repos/rohitgollarahalli/mcpx",
+      "pull_request": {
+        "merged_at": "2026-12-09T23:44:20Z"
+      },
+      "user": {
+        "login": "amrshaban2005"
+      }
+    },
+    {
+      "number": 143,
+      "title": "Refactor/replace zerolog with slog",
+      "repository_url": "https://api.github.com/repos/staticbackendhq/core",
+      "pull_request": {
+        "merged_at": "2026-07-26T08:50:39Z"
+      },
+      "user": {
+        "login": "amrshaban2005"
+      }
+    },
+    {
+      "number": 144,
+      "title": "add burrbear protocol tokens list",
+      "repository_url": "https://api.github.com/repos/infrared-dao/infrared-default-list",
+      "pull_request": {
+        "merged_at": "2025-03-26T14:39:41Z"
+      },
+      "user": {
+        "login": "amrshaban2005"
+      }
+    },
+    {
+      "number": 5,
+      "title": "downgrade openzipplien and sol version",
+      "repository_url": "https://api.github.com/repos/Bridge-Mutual/bridgemutual-elrond",
+      "pull_request": {
+        "merged_at": "2022-04-06T18:48:45Z"
+      },
+      "user": {
+        "login": "amrshaban2005"
+      }
+    },
+    {
+      "number": 1,
+      "title": "add initialize stuff and add bmibridge contract",
+      "repository_url": "https://api.github.com/repos/Bridge-Mutual/bridgemutual-elrond",
+      "pull_request": {
+        "merged_at": "2022-03-31T15:16:09Z"
+      },
+      "user": {
+        "login": "amrshaban2005"
+      }
+    }
+  ]
+}
