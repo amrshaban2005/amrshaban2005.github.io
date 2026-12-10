@@ -16,8 +16,8 @@ export const profile: Profile = {
   initials: "AA",
   title: "Full Stack Software Engineer & Business/System Analyst",
   heroTitles: [
-    "Full Stack Software Engineer",
     "Golang Backend Engineer",
+    "Full Stack Software Engineer",
     "Blockchain & Smart Contract Engineer",
     "Business/System Analyst",
   ],
